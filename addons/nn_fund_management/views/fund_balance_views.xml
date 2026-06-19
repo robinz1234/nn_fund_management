@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_fund_balance_list" model="ir.ui.view">
+        <field name="name">fund.balance.list</field>
+        <field name="model">fund.balance</field>
+        <field name="arch" type="xml">
+            <list string="Project and Expense Balances">
+                <field name="name" />
+                <field name="balance_type" />
+                <field name="total_allocated" />
+                <field name="available_balance" />
+                <field name="requisition_hold" />
+                <field name="transfer_hold" />
+                <field name="approved_unspent_amount" />
+                <field name="total_spent" />
+                <field name="currency_id" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fund_balance_form" model="ir.ui.view">
+        <field name="name">fund.balance.form</field>
+        <field name="model">fund.balance</field>
+        <field name="arch" type="xml">
+            <form string="Project / Expense Head Balance">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="balance_type" />
+                            <field name="company_id" />
+                            <field name="currency_id" />
+                        </group>
+
+                        <group string="Balance Summary">
+                            <field name="total_allocated" readonly="1" />
+                            <field name="incoming_transfers" readonly="1" />
+                            <field name="outgoing_transfers" readonly="1" />
+                            <field name="requisition_hold" readonly="1" />
+                            <field name="transfer_hold" readonly="1" />
+                            <field name="approved_unspent_amount" readonly="1" />
+                            <field name="total_spent" readonly="1" />
+                            <field name="available_balance" readonly="1" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fund_balance" model="ir.actions.act_window">
+        <field name="name">Projects / Expense Heads</field>
+        <field name="res_model">fund.balance</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

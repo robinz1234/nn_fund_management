@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_fund_dashboard_list" model="ir.ui.view">
+        <field name="name">fund.dashboard.list</field>
+        <field name="model">fund.dashboard</field>
+        <field name="arch" type="xml">
+            <list string="Fund Command Center">
+                <field name="name" />
+                <field name="company_id" />
+                <field name="total_received" />
+                <field name="unassigned_balance" />
+                <field name="held_amount" />
+                <field name="assigned_amount" />
+                <field name="spent_amount" />
+                <field name="pending_approval_count" />
+                <field name="fund_control_score" />
+                <field name="risk_level" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fund_dashboard_form" model="ir.ui.view">
+        <field name="name">fund.dashboard.form</field>
+        <field name="model">fund.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="Fund Command Center">
+                <header>
+                    <button name="action_refresh_dashboard"
+                        string="Refresh Dashboard"
+                        type="object"
+                        class="btn-primary" />
+                </header>
+
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Fund Command Center</h1>
+                        <p>
+                            Live control view for incoming funds, holds, approvals, spending,
+                            transfer exposure, and audit readiness.
+                        </p>
+                    </div>
+
+                    <div name="button_box" class="oe_button_box">
+                        <button name="action_open_fund_accounts"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-university">
+                            <field name="total_received"
+                                widget="statinfo"
+                                string="Received" />
+                        </button>
+
+                        <button name="action_open_projects"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-folder-open">
+                            <field name="available_project_balance"
+                                widget="statinfo"
+                                string="Project Balance" />
+                        </button>
+
+                        <button name="action_open_pending_allocations"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-hourglass-half">
+                            <field name="pending_allocation_count"
+                                widget="statinfo"
+                                string="Allocations" />
+                        </button>
+
+                        <button name="action_open_pending_requisitions"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-check-square-o">
+                            <field name="pending_requisition_count"
+                                widget="statinfo"
+                                string="Requisitions" />
+                        </button>
+
+                        <button name="action_open_pending_transfers"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-exchange">
+                            <field name="pending_transfer_count"
+                                widget="statinfo"
+                                string="Transfers" />
+                        </button>
+
+                        <button name="action_open_bills"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-file-text-o">
+                            <field name="posted_bill_count"
+                                widget="statinfo"
+                                string="Posted Bills" />
+                        </button>
+
+                        <button name="action_open_audit_logs"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-history">
+                            <field name="pending_approval_count"
+                                widget="statinfo"
+                                string="Pending" />
+                        </button>
+                    </div>
+
+                    <group>
+                        <group string="Live Fund Position">
+                            <field name="name" />
+                            <field name="company_id" />
+                            <field name="currency_id" readonly="1" />
+                            <field name="last_refresh" readonly="1" />
+                            <field name="total_received" readonly="1" />
+                            <field name="unassigned_balance" readonly="1" />
+                            <field name="assigned_amount" readonly="1" />
+                            <field name="spent_amount" readonly="1" />
+                        </group>
+
+                        <group string="Control and Attention Zone">
+                            <field name="held_amount" readonly="1" />
+                            <field name="approved_unspent_amount" readonly="1" />
+                            <field name="exposure_amount" readonly="1" />
+                            <field name="fund_control_score" readonly="1" />
+                            <field name="risk_level" readonly="1" />
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="Approval Queue">
+                            <field name="pending_allocation_count" readonly="1" />
+                            <field name="pending_requisition_count" readonly="1" />
+                            <field name="pending_transfer_count" readonly="1" />
+                            <field name="pending_approval_count" readonly="1" />
+                        </group>
+
+                        <group string="Fund Coverage">
+                            <field name="project_count" readonly="1" />
+                            <field name="expense_head_count" readonly="1" />
+                            <field name="available_project_balance" readonly="1" />
+                            <field name="posted_bill_count" readonly="1" />
+                        </group>
+                    </group>
+
+                    <group string="Dashboard Insight">
+                        <field name="control_note" nolabel="1" readonly="1" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fund_dashboard" model="ir.actions.act_window">
+        <field name="name">Fund Command Center</field>
+        <field name="res_model">fund.dashboard</field>
+        <field name="view_mode">list,form</field>
+        <field name="target">current</field>
+        <field name="context">{'default_name': 'Fund Command Center'}</field>
+    </record>
+</odoo>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <menuitem id="menu_fund_management_root"
+        name="Fund Management"
+        sequence="10" />
+
+    <menuitem id="menu_fund_management_dashboard"
+        name="Fund Command Center"
+        parent="menu_fund_management_root"
+        action="action_fund_dashboard"
+        sequence="1" />
+
+    <menuitem id="menu_fund_management_operations"
+        name="Operations"
+        parent="menu_fund_management_root"
+        sequence="10" />
+
+    <menuitem id="menu_fund_account"
+        name="Fund Accounts"
+        parent="menu_fund_management_operations"
+        action="action_fund_account"
+        sequence="10" />
+
+    <menuitem id="menu_incoming_fund"
+        name="Incoming Funds"
+        parent="menu_fund_management_operations"
+        action="action_incoming_fund"
+        sequence="20" />
+
+    <menuitem id="menu_fund_balance"
+        name="Projects / Expense Heads"
+        parent="menu_fund_management_operations"
+        action="action_fund_balance"
+        sequence="30" />
+
+    <menuitem id="menu_fund_allocation"
+        name="Fund Allocations"
+        parent="menu_fund_management_operations"
+        action="action_fund_allocation"
+        sequence="40" />
+
+    <menuitem id="menu_fund_requisition"
+        name="Fund Requisitions"
+        parent="menu_fund_management_operations"
+        action="action_fund_requisition"
+        sequence="50" />
+
+    <menuitem id="menu_fund_bill"
+        name="Fund Bills"
+        parent="menu_fund_management_operations"
+        action="action_fund_bill"
+        sequence="60" />
+
+    <menuitem id="menu_fund_transfer"
+        name="Fund Transfers"
+        parent="menu_fund_management_operations"
+        action="action_fund_transfer"
+        sequence="70" />
+
+    <menuitem id="menu_fund_audit_log"
+        name="Audit Logs"
+        parent="menu_fund_management_operations"
+        action="action_fund_audit_log"
+        sequence="80" />
+</odoo>

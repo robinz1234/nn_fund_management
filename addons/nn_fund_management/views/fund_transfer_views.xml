@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_fund_transfer_list" model="ir.ui.view">
+        <field name="name">fund.transfer.list</field>
+        <field name="model">fund.transfer</field>
+        <field name="arch" type="xml">
+            <list string="Fund Transfers">
+                <field name="name" />
+                <field name="source_balance_id" />
+                <field name="destination_balance_id" />
+                <field name="amount" />
+                <field name="request_date" />
+                <field name="requested_by" />
+                <field name="state" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fund_transfer_form" model="ir.ui.view">
+        <field name="name">fund.transfer.form</field>
+        <field name="model">fund.transfer</field>
+        <field name="arch" type="xml">
+            <form string="Fund Transfer">
+                <header>
+                    <button name="action_submit"
+                        string="Submit"
+                        type="object"
+                        class="btn-primary"
+                        invisible="state != 'draft'" />
+
+                    <button name="action_gm_approve"
+                        string="GM Approve"
+                        type="object"
+                        class="btn-primary"
+                        invisible="state != 'submitted'" />
+
+                    <button name="action_md_approve"
+                        string="MD Approve"
+                        type="object"
+                        class="btn-primary"
+                        invisible="state != 'gm_approved'" />
+
+                    <button name="action_reject"
+                        string="Reject"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="state not in ['submitted', 'gm_approved']" />
+
+                    <button name="action_cancel"
+                        string="Cancel"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="state not in ['draft', 'submitted']" />
+
+                    <field name="state"
+                        widget="statusbar"
+                        statusbar_visible="draft,submitted,gm_approved,approved,rejected,cancelled" />
+                </header>
+
+                <sheet>
+                    <group>
+                        <group string="Transfer Information">
+                            <field name="name" readonly="1" />
+                            <field name="source_balance_id" readonly="state != 'draft'" />
+                            <field name="destination_balance_id" readonly="state != 'draft'" />
+                            <field name="amount" readonly="state != 'draft'" />
+                            <field name="currency_id" readonly="1" />
+                        </group>
+
+                        <group string="Request Information">
+                            <field name="request_date" readonly="state != 'draft'" />
+                            <field name="requested_by" readonly="1" />
+                            <field name="company_id" readonly="1" />
+                        </group>
+                    </group>
+
+                    <group string="Reason">
+                        <field name="reason" readonly="state != 'draft'" />
+                    </group>
+                </sheet>
+
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fund_transfer" model="ir.actions.act_window">
+        <field name="name">Fund Transfers</field>
+        <field name="res_model">fund.transfer</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
