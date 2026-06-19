@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="seq_fund_incoming" model="ir.sequence">
+        <field name="name">Incoming Fund Sequence</field>
+        <field name="code">fund.incoming</field>
+        <field name="prefix">IN-FUND-</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+
+    <record id="seq_fund_allocation" model="ir.sequence">
+        <field name="name">Fund Allocation Sequence</field>
+        <field name="code">fund.allocation</field>
+        <field name="prefix">ALLOC-</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+
+    <record id="seq_fund_requisition" model="ir.sequence">
+        <field name="name">Fund Requisition Sequence</field>
+        <field name="code">fund.requisition</field>
+        <field name="prefix">REQ-</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+
+    <record id="seq_fund_bill" model="ir.sequence">
+        <field name="name">Fund Bill Sequence</field>
+        <field name="code">fund.bill</field>
+        <field name="prefix">BILL-</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+
+    <record id="seq_fund_transfer" model="ir.sequence">
+        <field name="name">Fund Transfer Sequence</field>
+        <field name="code">fund.transfer</field>
+        <field name="prefix">TRF-</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+    </record>
+</odoo>

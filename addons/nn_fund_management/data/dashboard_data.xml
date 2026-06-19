@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="fund_dashboard_main" model="fund.dashboard">
+        <field name="name">Fund Command Center</field>
+        <field name="company_id" ref="base.main_company" />
+    </record>
+</odoo>

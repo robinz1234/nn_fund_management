@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="module_category_nn_fund_management" model="ir.module.category">
+        <field name="name">Fund Management</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="group_fund_user" model="res.groups">
+        <field name="name">Fund User</field>
+        <field name="category_id" ref="module_category_nn_fund_management" />
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]" />
+    </record>
+
+    <record id="group_finance_user" model="res.groups">
+        <field name="name">Finance User</field>
+        <field name="category_id" ref="module_category_nn_fund_management" />
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]" />
+    </record>
+
+    <record id="group_gm_approver" model="res.groups">
+        <field name="name">GM Approver</field>
+        <field name="category_id" ref="module_category_nn_fund_management" />
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]" />
+    </record>
+
+    <record id="group_md_approver" model="res.groups">
+        <field name="name">MD Approver</field>
+        <field name="category_id" ref="module_category_nn_fund_management" />
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]" />
+    </record>
+
+    <record id="group_fund_manager" model="res.groups">
+        <field name="name">Fund Manager</field>
+        <field name="category_id" ref="module_category_nn_fund_management" />
+        <field name="implied_ids"
+            eval="[
+            (4, ref('group_fund_user')),
+            (4, ref('group_finance_user')),
+            (4, ref('group_gm_approver')),
+            (4, ref('group_md_approver'))
+        ]" />
+    </record>
+
+    <record id="base.user_admin" model="res.users">
+        <field name="groups_id" eval="[(4, ref('group_fund_manager'))]" />
+    </record>
+</odoo>

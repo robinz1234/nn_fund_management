@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="rule_fund_account_company" model="ir.rule">
+        <field name="name">Fund Account: Company Access Rule</field>
+        <field name="model_id" ref="model_fund_account" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_fund_incoming_company" model="ir.rule">
+        <field name="name">Incoming Fund: Company Access Rule</field>
+        <field name="model_id" ref="model_fund_incoming" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_fund_balance_company" model="ir.rule">
+        <field name="name">Fund Balance: Company Access Rule</field>
+        <field name="model_id" ref="model_fund_balance" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_fund_allocation_company" model="ir.rule">
+        <field name="name">Fund Allocation: Company Access Rule</field>
+        <field name="model_id" ref="model_fund_allocation" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_fund_requisition_company" model="ir.rule">
+        <field name="name">Fund Requisition: Company Access Rule</field>
+        <field name="model_id" ref="model_fund_requisition" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_fund_bill_company" model="ir.rule">
+        <field name="name">Fund Bill: Company Access Rule</field>
+        <field name="model_id" ref="model_fund_bill" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_fund_transfer_company" model="ir.rule">
+        <field name="name">Fund Transfer: Company Access Rule</field>
+        <field name="model_id" ref="model_fund_transfer" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_fund_audit_log_company" model="ir.rule">
+        <field name="name">Fund Audit Log: Company Access Rule</field>
+        <field name="model_id" ref="model_fund_audit_log" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_fund_dashboard_company" model="ir.rule">
+        <field name="name">Fund Dashboard: Company Access Rule</field>
+        <field name="model_id" ref="model_fund_dashboard" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>
