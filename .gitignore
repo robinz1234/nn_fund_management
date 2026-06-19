@@ -1,0 +1,42 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Odoo runtime files
+*.log
+*.pot
+*.po~
+.sessions/
+filestore/
+
+# Local upgrade/debug logs
+upgrade_error_log.txt
+*.log.txt
+
+# Environment files
+.env
+.env.*
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# Docker local data if created in project folder
+postgres_data/
+odoo_data/
+
+# Archives
+*.zip
+*.rar
+*.7z
