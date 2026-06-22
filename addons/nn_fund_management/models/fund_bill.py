@@ -13,13 +13,7 @@ class FundBill(models.Model):
     ]
     _order = "bill_date desc, id desc"
 
-    name = fields.Char(
-        string="Bill Number",
-        default="New",
-        readonly=True,
-        copy=False,
-        tracking=True,
-    )
+    name = fields.Char(string="Bill Number", default="New", readonly=True, copy=False, tracking=True)
 
     requisition_id = fields.Many2one(
         "fund.requisition",
@@ -44,18 +38,9 @@ class FundBill(models.Model):
         tracking=True,
     )
 
-    amount = fields.Monetary(
-        string="Bill Amount",
-        required=True,
-        currency_field="currency_id",
-        tracking=True,
-    )
+    amount = fields.Monetary(string="Bill Amount", required=True, currency_field="currency_id", tracking=True)
 
-    vendor_name = fields.Char(
-        string="Vendor / Payee",
-        required=True,
-        tracking=True,
-    )
+    vendor_name = fields.Char(string="Vendor / Payee", required=True, tracking=True)
 
     description = fields.Text(string="Description")
 
@@ -118,7 +103,6 @@ class FundBill(models.Model):
                 )
 
             old_state = record.state
-
             record.requisition_id.remaining_billable_amount -= record.amount
             record.balance_id.approved_unspent_amount -= record.amount
             record.balance_id.total_spent += record.amount
@@ -189,3 +173,11 @@ class FundBill(models.Model):
                 amount=record.amount,
                 description="Draft bill cancelled.",
             )
+
+    def unlink(self):
+        for record in self:
+            if record.state != "draft":
+                raise ValidationError(
+                    "Only draft bills can be deleted. Posted, reversed, or cancelled bills must remain for audit history."
+                )
+        return super().unlink()

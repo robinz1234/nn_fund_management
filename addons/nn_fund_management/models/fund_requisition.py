@@ -13,32 +13,15 @@ class FundRequisition(models.Model):
     ]
     _order = "request_date desc, id desc"
 
-    name = fields.Char(
-        string="Requisition Number",
-        default="New",
-        readonly=True,
-        copy=False,
-        tracking=True,
-    )
+    name = fields.Char(string="Requisition Number", default="New", readonly=True, copy=False, tracking=True)
 
-    balance_id = fields.Many2one(
-        "fund.balance",
-        string="Project / Expense Head",
-        required=True,
-        tracking=True,
-    )
+    balance_id = fields.Many2one("fund.balance", string="Project / Expense Head", required=True, tracking=True)
 
-    amount = fields.Monetary(
-        string="Requested Amount",
-        required=True,
-        currency_field="currency_id",
-        tracking=True,
-    )
+    amount = fields.Monetary(string="Requested Amount", required=True, currency_field="currency_id", tracking=True)
 
-    purpose = fields.Text(
-        string="Purpose",
-        required=True,
-    )
+    purpose = fields.Text(string="Purpose", required=True)
+
+    approval_comment = fields.Text(string="Approval / Rejection Comment", tracking=True)
 
     request_date = fields.Date(
         string="Request Date",
@@ -47,10 +30,7 @@ class FundRequisition(models.Model):
         tracking=True,
     )
 
-    required_date = fields.Date(
-        string="Required Date",
-        tracking=True,
-    )
+    required_date = fields.Date(string="Required Date", tracking=True)
 
     requested_by = fields.Many2one(
         "res.users",
@@ -125,7 +105,6 @@ class FundRequisition(models.Model):
                 )
 
             old_state = record.state
-
             record.balance_id.requisition_hold += record.amount
             record.state = "submitted"
 
@@ -142,8 +121,7 @@ class FundRequisition(models.Model):
                 summary="GM approval required",
                 note=(
                     f"Fund requisition {record.name} requires GM approval. "
-                    f"Amount: {record.amount} {record.currency_id.name}. "
-                    f"Project / Expense Head: {record.balance_id.name}."
+                    f"Amount: {record.amount} {record.currency_id.name}."
                 ),
             )
 
@@ -158,15 +136,14 @@ class FundRequisition(models.Model):
             old_state = record.state
             record.state = "gm_approved"
 
-            record._mark_user_activities_done(
-                feedback="GM approval completed for this requisition."
-            )
+            record._mark_user_activities_done("GM approval completed for this requisition.")
 
             record._create_audit_log(
                 action_type="gm_approved",
                 old_state=old_state,
                 new_state=record.state,
                 amount=record.amount,
+                approval_comment=record.approval_comment,
                 description=f"Requisition approved at GM level for {record.balance_id.name}.",
             )
 
@@ -175,8 +152,7 @@ class FundRequisition(models.Model):
                 summary="MD approval required",
                 note=(
                     f"Fund requisition {record.name} has been approved by GM and now requires MD approval. "
-                    f"Amount: {record.amount} {record.currency_id.name}. "
-                    f"Project / Expense Head: {record.balance_id.name}."
+                    f"Amount: {record.amount} {record.currency_id.name}."
                 ),
             )
 
@@ -194,31 +170,25 @@ class FundRequisition(models.Model):
                 )
 
             old_state = record.state
-
             record.balance_id.requisition_hold -= record.amount
             record.balance_id.approved_unspent_amount += record.amount
             record.remaining_billable_amount = record.amount
             record.state = "approved"
 
-            record._mark_user_activities_done(
-                feedback="MD approval completed for this requisition."
-            )
+            record._mark_user_activities_done("MD approval completed for this requisition.")
 
             record._create_audit_log(
                 action_type="md_approved",
                 old_state=old_state,
                 new_state=record.state,
                 amount=record.amount,
+                approval_comment=record.approval_comment,
                 description=f"Requisition approved at MD level for {record.balance_id.name}.",
             )
 
             record._notify_requester(
                 summary="Requisition approved",
-                note=(
-                    f"Your fund requisition {record.name} has been approved. "
-                    f"Amount: {record.amount} {record.currency_id.name}. "
-                    f"Project / Expense Head: {record.balance_id.name}."
-                ),
+                note=f"Your requisition {record.name} has been approved.",
             )
 
     def action_reject(self):
@@ -229,6 +199,7 @@ class FundRequisition(models.Model):
             ],
             "Only a GM Approver, MD Approver, or Fund Manager can reject requisitions.",
         )
+        self._check_not_own_request("requested_by")
 
         for record in self:
             if record.state not in ["submitted", "gm_approved"]:
@@ -240,25 +211,20 @@ class FundRequisition(models.Model):
                 record.balance_id.requisition_hold -= record.amount
 
             record.state = "rejected"
-
-            record._mark_user_activities_done(
-                feedback="Fund requisition rejected."
-            )
+            record._mark_user_activities_done("Fund requisition rejected.")
 
             record._create_audit_log(
                 action_type="rejected",
                 old_state=old_state,
                 new_state=record.state,
                 amount=record.amount,
+                approval_comment=record.approval_comment,
                 description=f"Requisition rejected for {record.balance_id.name}. Held amount returned.",
             )
 
             record._notify_requester(
                 summary="Requisition rejected",
-                note=(
-                    f"Your fund requisition {record.name} has been rejected. "
-                    f"The held amount has been returned to the available project or expense balance."
-                ),
+                note=f"Your requisition {record.name} has been rejected.",
             )
 
     def action_cancel(self):
@@ -308,10 +274,10 @@ class FundRequisition(models.Model):
                 description=f"Requisition closed for {record.balance_id.name}. Unused amount released.",
             )
 
-            record._notify_requester(
-                summary="Requisition closed",
-                note=(
-                    f"Fund requisition {record.name} has been closed. "
-                    f"Unused amount released: {unused_amount} {record.currency_id.name}."
-                ),
-            )
+    def unlink(self):
+        for record in self:
+            if record.state != "draft":
+                raise ValidationError(
+                    "Only draft requisitions can be deleted. Submitted, approved, billed, closed, rejected, or cancelled requisitions must remain for audit history."
+                )
+        return super().unlink()

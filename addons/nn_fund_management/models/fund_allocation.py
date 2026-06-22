@@ -47,6 +47,11 @@ class FundAllocation(models.Model):
         required=True,
     )
 
+    approval_comment = fields.Text(
+        string="Approval / Rejection Comment",
+        tracking=True,
+    )
+
     request_date = fields.Date(
         string="Request Date",
         default=fields.Date.context_today,
